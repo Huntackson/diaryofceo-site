@@ -482,29 +482,8 @@
     init();
   }
 
-  // Beehiiv subscription — replace form with official embed iframe
-  var BEEHIIV_PUB = 'eb21f0ed-a0fa-4e80-a15a-bbd334e4bcdb';
-  var BEEHIIV_EMBED = '<div style="display:flex;justify-content:center;"><iframe src="https://embeds.beehiiv.com/' + BEEHIIV_PUB + '?slim=true" data-test-id="beehiiv-embed" height="52" frameborder="0" scrolling="no" style="margin:0;border-radius:12px !important;background-color:transparent;width:100%;max-width:500px;"></iframe></div>';
-
-  function initNewsletterForms() {
-    // Replace episode page newsletter CTAs with Beehiiv embed
-    document.querySelectorAll('.newsletter-cta').forEach(function(cta) {
-      var btn = cta.querySelector('button');
-      var input = cta.querySelector('input[type="email"]');
-      if (btn && input) {
-        // Replace the form elements with the embed iframe
-        var wrapper = input.parentElement;
-        if (wrapper) wrapper.innerHTML = BEEHIIV_EMBED;
-      }
-    });
-    // Handle exit-intent form — replace with embed
-    document.addEventListener('submit', function(e) {
-      if (e.target.classList.contains('doac-exit-form')) {
-        e.preventDefault();
-        e.target.innerHTML = BEEHIIV_EMBED;
-      }
-    });
-  }
+  // Preserve the page's existing newsletter forms and handlers. Replacing them
+  // here previously redirected working signups to a retired third-party embed.
 
   function init() {
     fixSubscriberCount();
@@ -514,7 +493,7 @@
     // initExitIntent(); // Disabled — too annoying
     initLiveReaders();
     initTrending();
-    initNewsletterForms();
+
   }
 
 })();
