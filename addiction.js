@@ -85,7 +85,7 @@
     banner.innerHTML = `
       <div class="doac-daily-label">From the quote archive</div>
       <blockquote>“${wisdom.quote}”</blockquote>
-      <cite>${wisdom.author}, ${wisdom.title}. <a href="/about">How we handle quotes</a></cite>`;
+      <cite>${wisdom.author}, ${wisdom.title}. <a href="/about">Source notes</a></cite>`;
     more.before(banner);
   }
 
