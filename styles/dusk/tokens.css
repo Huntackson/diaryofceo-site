@@ -1,0 +1,74 @@
+:root {
+  color-scheme: dark;
+  --space-3xs: 2px; --space-2xs: 4px; --space-xs: 8px; --space-sm: 12px; --space-md: 16px; --space-lg: 24px; --space-xl: 40px; --space-2xl: 64px; --space-3xl: 96px; --space-4xl: 144px;
+  --text-xs: 0.8125rem; --text-sm: 0.875rem; --text-md: 1rem; --text-lg: 1.25rem; --text-xl: 1.5625rem; --text-2xl: 1.953rem; --text-3xl: 2.441rem;
+  --text-display: clamp(2.75rem, 3.4vw + 1rem, 4.5rem);
+  --text-section: clamp(2rem, 1.5vw + 1.25rem, 2.875rem); --text-title: clamp(1.125rem, 0.4vw + 1rem, 1.3125rem); --text-lead: clamp(1.0625rem, 0.3vw + 1rem, 1.25rem);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1); --ease-in: cubic-bezier(0.7, 0, 0.84, 0); --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-micro: 120ms; --dur-short: 220ms; --dur-long: 420ms;
+  --color-error: oklch(72% 0.15 27); --color-success: oklch(76% 0.13 150);
+  --container: 1280px; --gutter: 64px; --gap-columns: 32px; --section-gap-s: 120px; --section-gap: 152px; --section-gap-l: 184px;
+  --z-base: 1; --z-raised: 10; --z-dropdown: 100; --z-sticky: 200; --z-sticky-nav: 300; --z-modal: 400; --z-toast: 500; --z-tooltip: 600;
+  --color-paper: oklch(17.5% 0.014 268); --color-paper-2: oklch(21% 0.016 268); --color-paper-3: oklch(25% 0.017 268);
+  --color-ink: oklch(96% 0.006 75); --color-ink-2: oklch(85% 0.010 262); --color-muted: oklch(70% 0.016 262);
+  --color-rule: oklch(30% 0.016 266); --color-light: oklch(100% 0 0); --color-shade: oklch(10% 0.022 268);
+  --color-accent: oklch(77% 0.10 274); --color-accent-ink: oklch(19% 0.035 274); --color-accent-hi: oklch(84% 0.085 274);
+  --color-accent-deep: oklch(44% 0.13 274); --color-accent-soft: oklch(91% 0.038 274); --color-focus: oklch(80% 0.10 274);
+  --color-accent-2: oklch(83% 0.095 62); --color-dusk: oklch(70% 0.12 330);
+  --color-day-ink: oklch(22% 0.022 268); --color-day-muted: oklch(38% 0.022 266); --color-fog: oklch(94% 0.012 70);
+  --color-well: oklch(95.5% 0.008 75); --color-well-2: oklch(92% 0.010 75); --color-well-ink: oklch(21% 0.016 268); --color-well-muted: oklch(47% 0.016 265); --color-well-rule: oklch(87.5% 0.009 75); --color-card: oklch(99.5% 0.003 75);
+  --glass: oklch(22% 0.018 268 / 0.70); --glass-blur: 22px;
+  --glass-hi: inset 0 1px 0 oklch(100% 0 0 / 0.10), inset 0 0 0 1px oklch(100% 0 0 / 0.06);
+  --shadow-card: 0 1px 0 oklch(100% 0 0 / 0.06) inset, 0 40px 80px -32px oklch(8% 0.02 268 / 0.7);
+  --font-display: "Wix Madefor Display", ui-sans-serif, system-ui, sans-serif; --font-body: "Wix Madefor Text", ui-sans-serif, system-ui, sans-serif;
+  --radius-card: 18px; --radius-inner: 10px; --radius-pill: 999px; --rule-hair: 1px;
+  --tracking-display: -0.022em; --display-weight: 500;
+  --nav-h: 76px; --reading: 51rem;
+  --space-nav: 20px; --space-panel: clamp(var(--space-md), 2vw, var(--space-lg));
+  --thin: color-mix(in oklab, var(--color-light) 10%, transparent);
+  --soft: color-mix(in oklab, var(--color-light) 6%, transparent);
+  --hover: color-mix(in oklab, var(--color-light) 9%, transparent);
+  --muted-on-glass: oklch(88% 0.009 262);
+  --warm-surface: color-mix(in oklab, var(--color-accent-2) 9%, transparent);
+  --warm-outline: color-mix(in oklab, var(--color-accent-2) 26%, transparent);
+  --nav-surface: color-mix(in oklab, var(--color-paper) 89%, transparent);
+  --edge: color-mix(in oklab, var(--color-light) 36%, transparent);
+  --surface-focus: var(--color-focus);
+  --screen: color-mix(in oklab, var(--color-shade) 72%, transparent);
+  --search-well: color-mix(in oklab, var(--color-card) 78%, transparent);
+  --field-border: oklch(52% 0.018 266);
+  --hover-ring: 0 0 0 4px color-mix(in oklab, var(--color-accent) 24%, transparent);
+  --brand-disc: radial-gradient(circle at 32% 20%, var(--color-accent-2), var(--color-dusk) 55%, var(--color-accent));
+  --rule: 1px solid var(--color-rule);
+  --glass-rule: 1px solid var(--thin);
+}
+@font-face {
+  font-family: "Wix Madefor Display";
+  src: url("./display.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400 800;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Wix Madefor Text";
+  src: url("./text.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400 800;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Wix Madefor Text";
+  src: url("./italic.woff2") format("woff2");
+  font-style: italic;
+  font-weight: 400 800;
+  font-display: swap;
+}
+@media (max-width: 72rem) {
+  :root { --gutter: 4.5vw; }
+}
+@media (max-width: 60rem) {
+  :root { --nav-h: 68px; --gutter: 24px; --section-gap: 96px; --section-gap-s: 80px; }
+}
+@media (max-width: 40rem) {
+  :root { --gutter: clamp(16px, 5vw, 24px); --section-gap: 72px; --section-gap-s: 56px; --gap-columns: 16px; }
+}

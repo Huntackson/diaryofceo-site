@@ -1,411 +1,330 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<rss xmlns:atom="http://www.w3.org/2005/Atom" version="2.0">
   <channel>
-    <title>DiaryOfCEO.online — Episode Summaries</title>
-    <link>https://diaryofceo.online</link>
-    <description>The internet's best collection of Diary of a CEO insights — every episode summarized, every key quote captured.</description>
-    <language>en-us</language>
-    <lastBuildDate>Wed, 11 Feb 2026 04:01:35 GMT</lastBuildDate>
-    <atom:link href="https://diaryofceo.online/feed.xml" rel="self" type="application/rss+xml"/>
+    <title>Diary of a CEO Online — Episode summaries</title>
+    <link>https://diaryofceo.online/</link>
+    <description>An independent guide to Steven Bartlett’s podcast The Diary of a CEO, with episode summaries, links to original interviews and reading guides.</description>
+    <language>en</language>
+    <atom:link href="https://diaryofceo.online/feed.xml" rel="self" type="application/rss+xml" />
     <item>
-      <title><![CDATA[Discipline Expert: The Tiny Habit That Finally Makes You Lose Weight! The 2-Minute Trick!]]></title>
-      <link>https://diaryofceo.online/episodes/james-clear-bj-fogg.html</link>
-      <description><![CDATA[James Clear and BJ Fogg break down habit formation into four stages. They explain the two-minute rule and environmental design.]]></description>
+      <title>James Clear &amp; BJ Fogg · Habits, Weight Loss, and Behavior Change</title>
+      <link>https://diaryofceo.online/episodes/james-clear-bj-fogg</link>
+      <description>Independent notes on James Clear &amp; BJ Fogg covering Habits, Weight Loss, and Behavior Change. We have not confirmed a matching podcast recording.</description>
       <pubDate>Thu, 11 Dec 2025 00:00:00 GMT</pubDate>
-      <guid>https://diaryofceo.online/episodes/james-clear-bj-fogg.html</guid>
-      <category>Mind & Psychology, Health & Body</category>
+      <guid isPermaLink="false">https://diaryofceo.online/episodes/james-clear-bj-fogg.html</guid>
+      <category>Mind &amp; Psychology, Health &amp; Body</category>
     </item>
     <item>
-      <title><![CDATA[Passive Income Expert: How To Make 10k Per Month In 90 Days!]]></title>
-      <link>https://diaryofceo.online/episodes/chris-koerner.html</link>
-      <description><![CDATA[Chris Koerner explores strategies for building businesses and generating passive income.]]></description>
+      <title>Chris Koerner · Testing a small business idea</title>
+      <link>https://diaryofceo.online/episodes/chris-koerner</link>
+      <description>Chris Koerner walks through the process of finding an everyday problem, testing demand and working out how much time a new business would actually require.</description>
       <pubDate>Mon, 08 Dec 2025 00:00:00 GMT</pubDate>
-      <guid>https://diaryofceo.online/episodes/chris-koerner.html</guid>
-      <category>Money & Business</category>
+      <guid isPermaLink="false">https://diaryofceo.online/episodes/chris-koerner.html</guid>
+      <category>Money &amp; Business</category>
     </item>
     <item>
-      <title><![CDATA[What Women Really Want In A Man! Don't Do This On A First Date!]]></title>
-      <link>https://diaryofceo.online/episodes/orion-taraban.html</link>
-      <description><![CDATA[Psychologist Orion Taraban explores factors contributing to attraction.]]></description>
+      <title>Orion Taraban · Dating in the age of apps | Diary of a CEO</title>
+      <link>https://diaryofceo.online/episodes/orion-taraban</link>
+      <description>Orion Taraban shares his view of how dating apps affect expectations and why people can struggle to move from browsing profiles to meeting in person.</description>
       <pubDate>Fri, 05 Dec 2025 00:00:00 GMT</pubDate>
-      <guid>https://diaryofceo.online/episodes/orion-taraban.html</guid>
+      <guid isPermaLink="false">https://diaryofceo.online/episodes/orion-taraban.html</guid>
       <category>Relationships</category>
     </item>
     <item>
-      <title><![CDATA[The Man Who Wrote The Book On AI: 2030 Might Be The Point Of No Return!]]></title>
-      <link>https://diaryofceo.online/episodes/stuart-russell.html</link>
-      <description><![CDATA[AI expert Stuart Russell examines superintelligent AI risks.]]></description>
+      <title>Stuart Russell · Who sets the direction of AI?</title>
+      <link>https://diaryofceo.online/episodes/stuart-russell</link>
+      <description>Stuart Russell explains his concerns about how advanced AI systems are developed, who makes the decisions and how oversight could work.</description>
       <pubDate>Thu, 04 Dec 2025 00:00:00 GMT</pubDate>
-      <guid>https://diaryofceo.online/episodes/stuart-russell.html</guid>
-      <category>Technology & Future</category>
+      <guid isPermaLink="false">https://diaryofceo.online/episodes/stuart-russell.html</guid>
+      <category>Technology &amp; Future</category>
     </item>
     <item>
-      <title><![CDATA[Stuart Russell: 2030 Is The Point Of No Return!]]></title>
-      <link>https://diaryofceo.online/episodes/stuart-russell.html</link>
-      <description><![CDATA[AI textbook author exposes trillion-dollar AGI race.]]></description>
-      <pubDate>Thu, 04 Dec 2025 00:00:00 GMT</pubDate>
-      <guid>https://diaryofceo.online/episodes/stuart-russell.html</guid>
-      <category>Technology & Future</category>
-    </item>
-    <item>
-      <title><![CDATA[Secret Service Agent: Never Label Someone A Narcissist!]]></title>
-      <link>https://diaryofceo.online/episodes/desmond-o-neill.html</link>
-      <description><![CDATA[Desmond O'Neill introduces the PLAN framework for difficult conversations.]]></description>
+      <title>Desmond O'Neill · Communication, Leadership, and Empathy</title>
+      <link>https://diaryofceo.online/episodes/desmond-o-neill</link>
+      <description>Independent notes on Desmond O'Neill covering Communication, Leadership, and Empathy. We have not confirmed a matching podcast recording.</description>
       <pubDate>Mon, 01 Dec 2025 00:00:00 GMT</pubDate>
-      <guid>https://diaryofceo.online/episodes/desmond-o-neill.html</guid>
-      <category>Mind & Psychology, Success & Productivity</category>
+      <guid isPermaLink="false">https://diaryofceo.online/episodes/desmond-o-neill.html</guid>
+      <category>Mind &amp; Psychology, Success &amp; Productivity</category>
     </item>
     <item>
-      <title><![CDATA[James Clear Returns: Habits That Stick!]]></title>
-      <link>https://diaryofceo.online/episodes/james-clear-bj-fogg.html</link>
-      <description><![CDATA[Atomic Habits author returns with new insights.]]></description>
-      <pubDate>Mon, 01 Dec 2025 00:00:00 GMT</pubDate>
-      <guid>https://diaryofceo.online/episodes/james-clear-bj-fogg.html</guid>
-      <category>Mind & Psychology, Success & Productivity</category>
-    </item>
-    <item>
-      <title><![CDATA[AI Expert: We Have 2 Years Before Everything Changes! - Tristan Harris]]></title>
-      <link>https://diaryofceo.online/episodes/tristan-harris-ai-expert-2-years.html</link>
-      <description><![CDATA[Tristan Harris examines the AGI race and nuclear-style safety regulations.]]></description>
+      <title>Tristan Harris · The incentives driving AI | Interview analysis</title>
+      <link>https://diaryofceo.online/episodes/tristan-harris-ai-expert-2-years</link>
+      <description>Explore “The incentives driving AI” with Tristan Harris. Read the extended notes and compare them with the original recording on The Diary of a CEO.</description>
       <pubDate>Thu, 27 Nov 2025 00:00:00 GMT</pubDate>
-      <guid>https://diaryofceo.online/episodes/tristan-harris-ai-expert-2-years.html</guid>
-      <category>Technology & Future</category>
+      <guid isPermaLink="false">https://diaryofceo.online/episodes/tristan-harris-ai-expert-2-years.html</guid>
+      <category>Technology &amp; Future</category>
     </item>
     <item>
-      <title><![CDATA[Insulin Doctor: This Is The First Sign Of Dementia!]]></title>
-      <link>https://diaryofceo.online/episodes/dr-annette-bosworth.html</link>
-      <description><![CDATA[Dr. Bosworth discusses insulin's role in health and ketogenic diets.]]></description>
+      <title>Dr. Annette Bosworth · Insulin and brain health</title>
+      <link>https://diaryofceo.online/episodes/dr-annette-bosworth</link>
+      <description>Annette Bosworth discusses her interest in insulin, ketogenic diets and brain health, including how her own clinical experience shaped her views.</description>
       <pubDate>Mon, 24 Nov 2025 00:00:00 GMT</pubDate>
-      <guid>https://diaryofceo.online/episodes/dr-annette-bosworth.html</guid>
-      <category>Health & Body</category>
+      <guid isPermaLink="false">https://diaryofceo.online/episodes/dr-annette-bosworth.html</guid>
+      <category>Health &amp; Body</category>
     </item>
     <item>
-      <title><![CDATA[Kamala Harris: The Real Cost Of Losing!]]></title>
-      <link>https://diaryofceo.online/episodes/kamala-harris-america-is-at-breaking-point.html</link>
-      <description><![CDATA[Vice President breaks silence on election loss.]]></description>
-      <pubDate>Mon, 24 Nov 2025 00:00:00 GMT</pubDate>
-      <guid>https://diaryofceo.online/episodes/kamala-harris-america-is-at-breaking-point.html</guid>
-      <category>Success & Productivity, Mind & Psychology</category>
-    </item>
-    <item>
-      <title><![CDATA[Kevin Hart: They're Lying To You About How To Become A Millionaire!]]></title>
-      <link>https://diaryofceo.online/episodes/kevin-hart-theyre-lying-to-you-about-how-to-become-a-millionaire.html</link>
-      <description><![CDATA[Kevin Hart shares his journey from 28 comedy sets per weekend to business empire.]]></description>
+      <title>Kevin Hart · Building a business around comedy | Interview analysis</title>
+      <link>https://diaryofceo.online/episodes/kevin-hart-theyre-lying-to-you-about-how-to-become-a-millionaire</link>
+      <description>Explore “Building a business around comedy” with Kevin Hart. Read the extended notes and compare them with the original recording on The Diary of a CEO.</description>
       <pubDate>Thu, 20 Nov 2025 00:00:00 GMT</pubDate>
-      <guid>https://diaryofceo.online/episodes/kevin-hart-theyre-lying-to-you-about-how-to-become-a-millionaire.html</guid>
-      <category>Money & Business, Success & Productivity</category>
+      <guid isPermaLink="false">https://diaryofceo.online/episodes/kevin-hart-theyre-lying-to-you-about-how-to-become-a-millionaire.html</guid>
+      <category>Money &amp; Business, Success &amp; Productivity</category>
     </item>
     <item>
-      <title><![CDATA[No.1 Sleep Expert: Magnesium Isn't Helping You Sleep!]]></title>
-      <link>https://diaryofceo.online/episodes/matt-walker.html</link>
-      <description><![CDATA[Sleep scientist Matt Walker reveals irregular sleep increases death risk by 49%.]]></description>
+      <title>Matt Walker · How sleep routines fit together | Short notes</title>
+      <link>https://diaryofceo.online/episodes/matt-walker</link>
+      <description>Short notes on “How sleep routines fit together” with Matt Walker. Find the original conversation and the ideas discussed in this listening guide.</description>
       <pubDate>Mon, 17 Nov 2025 00:00:00 GMT</pubDate>
-      <guid>https://diaryofceo.online/episodes/matt-walker.html</guid>
-      <category>Health & Body</category>
+      <guid isPermaLink="false">https://diaryofceo.online/episodes/matt-walker.html</guid>
+      <category>Health &amp; Body</category>
     </item>
     <item>
-      <title><![CDATA[Jaspreet Singh: Tariffs Will Skyrocket Cost Of Living!]]></title>
-      <link>https://diaryofceo.online/episodes/jaspreet-singh.html</link>
-      <description><![CDATA[Financial expert warns about economic collapse.]]></description>
+      <title>Jaspreet Singh · How we think about savings</title>
+      <link>https://diaryofceo.online/episodes/jaspreet-singh</link>
+      <description>Jaspreet Singh discusses the assumptions behind long-term saving, from the future of pensions to how people estimate what they will need.</description>
       <pubDate>Mon, 17 Nov 2025 00:00:00 GMT</pubDate>
-      <guid>https://diaryofceo.online/episodes/jaspreet-singh.html</guid>
-      <category>Money & Business</category>
+      <guid isPermaLink="false">https://diaryofceo.online/episodes/jaspreet-singh.html</guid>
+      <category>Money &amp; Business</category>
     </item>
     <item>
-      <title><![CDATA[Tim Ferriss: 4 Science-Backed Tools That Rewired Decades of Trauma]]></title>
-      <link>https://diaryofceo.online/episodes/tim-ferriss.html</link>
-      <description><![CDATA[Tim Ferriss shares his framework for accelerated learning and mental health treatments.]]></description>
+      <title>Tim Ferriss · Stress, mood and self-experimentation</title>
+      <link>https://diaryofceo.online/episodes/tim-ferriss</link>
+      <description>Tim Ferriss discusses his personal experiments with stress and mood and the questions that drew him to research on the nervous system.</description>
       <pubDate>Thu, 13 Nov 2025 00:00:00 GMT</pubDate>
-      <guid>https://diaryofceo.online/episodes/tim-ferriss.html</guid>
-      <category>Mind & Psychology, Health & Body</category>
+      <guid isPermaLink="false">https://diaryofceo.online/episodes/tim-ferriss.html</guid>
+      <category>Mind &amp; Psychology, Health &amp; Body</category>
     </item>
     <item>
-      <title><![CDATA[Dr. Boz: The Diabetes Crisis!]]></title>
-      <link>https://diaryofceo.online/episodes/dr-annette-bosworth.html</link>
-      <description><![CDATA[Doctor explains 80% of adults heading for chronic disease.]]></description>
-      <pubDate>Mon, 10 Nov 2025 00:00:00 GMT</pubDate>
-      <guid>https://diaryofceo.online/episodes/dr-annette-bosworth.html</guid>
-      <category>Health & Body</category>
-    </item>
-    <item>
-      <title><![CDATA[Ray Dalio: America's Decline Is Coming!]]></title>
-      <link>https://diaryofceo.online/episodes/ray-dalio.html</link>
-      <description><![CDATA[Legendary investor warns about empire decline and debt cycles.]]></description>
+      <title>Ray Dalio · What history can tell us about power</title>
+      <link>https://diaryofceo.online/episodes/ray-dalio</link>
+      <description>Ray Dalio describes how he compares the rise and decline of major powers and the part he believes debt and internal conflict play in those cycles.</description>
       <pubDate>Sun, 09 Nov 2025 00:00:00 GMT</pubDate>
-      <guid>https://diaryofceo.online/episodes/ray-dalio.html</guid>
-      <category>Money & Business, Technology & Future</category>
+      <guid isPermaLink="false">https://diaryofceo.online/episodes/ray-dalio.html</guid>
+      <category>Money &amp; Business, Technology &amp; Future</category>
     </item>
     <item>
-      <title><![CDATA[No.1 Brain Scientist: Your Brain Is Lying To You!]]></title>
-      <link>https://diaryofceo.online/episodes/dr-jill-bolte-taylor.html</link>
-      <description><![CDATA[Neuroanatomist explains how our brain contains four distinct 'characters'.]]></description>
+      <title>Dr. Jill Bolte Taylor · A neuroscientist’s stroke</title>
+      <link>https://diaryofceo.online/episodes/dr-jill-bolte-taylor</link>
+      <description>Jill Bolte Taylor recounts experiencing a stroke as a neuroscientist and how the long process of recovery changed her understanding of the brain.</description>
       <pubDate>Thu, 06 Nov 2025 00:00:00 GMT</pubDate>
-      <guid>https://diaryofceo.online/episodes/dr-jill-bolte-taylor.html</guid>
-      <category>Mind & Psychology</category>
+      <guid isPermaLink="false">https://diaryofceo.online/episodes/dr-jill-bolte-taylor.html</guid>
+      <category>Mind &amp; Psychology</category>
     </item>
     <item>
-      <title><![CDATA[Brene Brown: We're In A Spiritual Crisis!]]></title>
-      <link>https://diaryofceo.online/episodes/brene-brown.html</link>
-      <description><![CDATA[Brene Brown discusses the spiritual crisis affecting modern society.]]></description>
+      <title>Brené Brown · Vulnerability and belonging | Diary of a CEO</title>
+      <link>https://diaryofceo.online/episodes/brene-brown</link>
+      <description>Brené Brown explores how online incentives shape the way people connect, and why being honest about uncertainty can feel difficult in a group.</description>
       <pubDate>Mon, 03 Nov 2025 00:00:00 GMT</pubDate>
-      <guid>https://diaryofceo.online/episodes/brene-brown.html</guid>
-      <category>Happiness & Fulfillment, Mind & Psychology</category>
+      <guid isPermaLink="false">https://diaryofceo.online/episodes/brene-brown.html</guid>
+      <category>Happiness &amp; Fulfillment, Mind &amp; Psychology</category>
     </item>
     <item>
-      <title><![CDATA[Brené Brown: We're In A Spiritual Crisis!]]></title>
-      <link>https://diaryofceo.online/episodes/bren-brown.html</link>
-      <description><![CDATA[Vulnerability expert exposes hidden epidemic controlling our lives.]]></description>
+      <title>Brené Brown · Vulnerability and belonging | Short notes</title>
+      <link>https://diaryofceo.online/episodes/bren-brown</link>
+      <description>Short notes on “Vulnerability and belonging” with Brené Brown. Find the original conversation and the ideas discussed in this listening guide.</description>
       <pubDate>Mon, 03 Nov 2025 00:00:00 GMT</pubDate>
-      <guid>https://diaryofceo.online/episodes/bren-brown.html</guid>
-      <category>Mind & Psychology, Relationships</category>
+      <guid isPermaLink="false">https://diaryofceo.online/episodes/bren-brown.html</guid>
+      <category>Mind &amp; Psychology, Relationships</category>
     </item>
     <item>
-      <title><![CDATA[Calories In, Calories Out Is A Myth! - Dr. Jason Fung]]></title>
-      <link>https://diaryofceo.online/episodes/dr-jason-fung.html</link>
-      <description><![CDATA[Dr. Fung challenges the calories model and presents intermittent fasting.]]></description>
+      <title>Dr. Jason Fung · The weight loss debate | Diary of a CEO</title>
+      <link>https://diaryofceo.online/episodes/dr-jason-fung</link>
+      <description>Jason Fung outlines his views on weight management and the roles he assigns to exercise, meal timing and hormones.</description>
       <pubDate>Fri, 31 Oct 2025 00:00:00 GMT</pubDate>
-      <guid>https://diaryofceo.online/episodes/dr-jason-fung.html</guid>
-      <category>Health & Body</category>
+      <guid isPermaLink="false">https://diaryofceo.online/episodes/dr-jason-fung.html</guid>
+      <category>Health &amp; Body</category>
     </item>
     <item>
-      <title><![CDATA[Kamala Harris: America Is At Breaking Point!]]></title>
-      <link>https://diaryofceo.online/episodes/kamala-harris-america-is-at-breaking-point.html</link>
-      <description><![CDATA[Vice President Harris discusses her political career and engaging younger voters.]]></description>
-      <pubDate>Thu, 30 Oct 2025 00:00:00 GMT</pubDate>
-      <guid>https://diaryofceo.online/episodes/kamala-harris-america-is-at-breaking-point.html</guid>
-      <category>Success & Productivity</category>
-    </item>
-    <item>
-      <title><![CDATA[Longevity Debate: The Truth About Weight Loss, Muscle, and Creatine!]]></title>
-      <link>https://diaryofceo.online/episodes/vonda-wright-mary-claire-haver-natalie-crawford-stacy-sims.html</link>
-      <description><![CDATA[Four experts discuss women's health, muscle mass, and hormone replacement.]]></description>
+      <title>Women’s Health | Notes on Wright, Haver, Crawford and Sims</title>
+      <link>https://diaryofceo.online/episodes/vonda-wright-mary-claire-haver-natalie-crawford-stacy-sims</link>
+      <description>Vonda Wright, Mary Claire Haver, Natalie Crawford, Stacy Sims and related reading on Longevity, Exercise, and Women's Health. A matching recording is unconfirmed.</description>
       <pubDate>Mon, 27 Oct 2025 00:00:00 GMT</pubDate>
-      <guid>https://diaryofceo.online/episodes/vonda-wright-mary-claire-haver-natalie-crawford-stacy-sims.html</guid>
-      <category>Health & Body</category>
+      <guid isPermaLink="false">https://diaryofceo.online/episodes/vonda-wright-mary-claire-haver-natalie-crawford-stacy-sims.html</guid>
+      <category>Health &amp; Body</category>
     </item>
     <item>
-      <title><![CDATA[Simon Sinek: You're Being Lied To About AI's Real Purpose!]]></title>
-      <link>https://diaryofceo.online/episodes/simon-sinek-the-number-one-reason-why-youre-not-succeeding.html</link>
-      <description><![CDATA[Simon Sinek discusses AI as threat to human connection and vanishing empathy.]]></description>
+      <title>Simon Sinek · Purpose at work | Interview analysis</title>
+      <link>https://diaryofceo.online/episodes/simon-sinek-the-number-one-reason-why-youre-not-succeeding</link>
+      <description>Explore “Purpose at work” with Simon Sinek. Read the extended notes and compare them with the original recording on The Diary of a CEO.</description>
       <pubDate>Mon, 20 Oct 2025 00:00:00 GMT</pubDate>
-      <guid>https://diaryofceo.online/episodes/simon-sinek-the-number-one-reason-why-youre-not-succeeding.html</guid>
-      <category>Technology & Future, Relationships</category>
+      <guid isPermaLink="false">https://diaryofceo.online/episodes/simon-sinek-the-number-one-reason-why-youre-not-succeeding.html</guid>
+      <category>Technology &amp; Future, Relationships</category>
     </item>
     <item>
-      <title><![CDATA[Dr. Jill Bolte Taylor Returns: 4 Characters In Your Brain!]]></title>
-      <link>https://diaryofceo.online/episodes/dr-jill-bolte-taylor.html</link>
-      <description><![CDATA[Harvard neuroscientist reveals 4 characters controlling your mind.]]></description>
-      <pubDate>Mon, 20 Oct 2025 00:00:00 GMT</pubDate>
-      <guid>https://diaryofceo.online/episodes/dr-jill-bolte-taylor.html</guid>
-      <category>Mind & Psychology</category>
-    </item>
-    <item>
-      <title><![CDATA[Michelle Obama: This Is A Scam! People Were Running From Us!]]></title>
-      <link>https://diaryofceo.online/episodes/michelle-obama-this-is-a-scam-people-were-running-from-us.html</link>
-      <description><![CDATA[Former First Lady discusses her experiences with racism and finding purpose.]]></description>
-      <pubDate>Wed, 15 Oct 2025 00:00:00 GMT</pubDate>
-      <guid>https://diaryofceo.online/episodes/michelle-obama-this-is-a-scam-people-were-running-from-us.html</guid>
-      <category>Success & Productivity, Happiness & Fulfillment</category>
-    </item>
-    <item>
-      <title><![CDATA[The Savings Expert: They're Lying To You About Buying A House!]]></title>
-      <link>https://diaryofceo.online/episodes/ramit-sethi.html</link>
-      <description><![CDATA[Ramit Sethi challenges conventional wisdom about home buying.]]></description>
+      <title>Ramit Sethi · Money conversations for couples</title>
+      <link>https://diaryofceo.online/episodes/ramit-sethi</link>
+      <description>Ramit Sethi uses everyday decisions such as splitting a bill or renting a home to explore what couples believe about fairness, security and money.</description>
       <pubDate>Fri, 10 Oct 2025 00:00:00 GMT</pubDate>
-      <guid>https://diaryofceo.online/episodes/ramit-sethi.html</guid>
-      <category>Money & Business</category>
+      <guid isPermaLink="false">https://diaryofceo.online/episodes/ramit-sethi.html</guid>
+      <category>Money &amp; Business</category>
     </item>
     <item>
-      <title><![CDATA[Louis Tomlinson: When The Police Knocked, I Just Knew!]]></title>
-      <link>https://diaryofceo.online/episodes/louis-tomlinson.html</link>
-      <description><![CDATA[One Direction star opens up about loss and Liam Payne.]]></description>
+      <title>Louis Tomlinson · Loss and life after One Direction</title>
+      <link>https://diaryofceo.online/episodes/louis-tomlinson</link>
+      <description>Louis Tomlinson discusses bereavement, his family and the challenge of finding his own voice as a solo artist after One Direction.</description>
       <pubDate>Thu, 09 Oct 2025 00:00:00 GMT</pubDate>
-      <guid>https://diaryofceo.online/episodes/louis-tomlinson.html</guid>
-      <category>Mind & Psychology</category>
+      <guid isPermaLink="false">https://diaryofceo.online/episodes/louis-tomlinson.html</guid>
+      <category>Mind &amp; Psychology</category>
     </item>
     <item>
-      <title><![CDATA[Jaspreet Singh: Post-Traumatic Broke Syndrome!]]></title>
-      <link>https://diaryofceo.online/episodes/jaspreet-singh.html</link>
-      <description><![CDATA[Financial expert exposes passive income scam.]]></description>
-      <pubDate>Mon, 06 Oct 2025 00:00:00 GMT</pubDate>
-      <guid>https://diaryofceo.online/episodes/jaspreet-singh.html</guid>
-      <category>Money & Business</category>
-    </item>
-    <item>
-      <title><![CDATA[Dr. Gabor Maté: Your Trauma Is Secretly Controlling You!]]></title>
-      <link>https://diaryofceo.online/episodes/dr-gabor-mat.html</link>
-      <description><![CDATA[Dr. Maté discusses how childhood trauma shapes mental and physical health.]]></description>
+      <title>Dr. Gabor Maté · Childhood, attachment and trauma | Short notes</title>
+      <link>https://diaryofceo.online/episodes/dr-gabor-mat</link>
+      <description>Short notes on “Childhood, attachment and trauma” with Dr. Gabor Maté. Find the original conversation and the ideas discussed in this listening guide.</description>
       <pubDate>Sun, 05 Oct 2025 00:00:00 GMT</pubDate>
-      <guid>https://diaryofceo.online/episodes/dr-gabor-mat.html</guid>
-      <category>Mind & Psychology</category>
+      <guid isPermaLink="false">https://diaryofceo.online/episodes/dr-gabor-mat.html</guid>
+      <category>Mind &amp; Psychology</category>
     </item>
     <item>
-      <title><![CDATA[No.1 Sugar Expert: 17 Seconds Rewires Your Brain!]]></title>
-      <link>https://diaryofceo.online/episodes/dr-robert-lustig.html</link>
-      <description><![CDATA[Obesity expert exposes how sugar hijacks your brain.]]></description>
+      <title>Robert Lustig on Sugar and Food Labels | Diary of a CEO</title>
+      <link>https://diaryofceo.online/episodes/dr-robert-lustig</link>
+      <description>Robert Lustig discusses how food manufacturers use sugar, what a label can tell a shopper and why he pays attention to processing when comparing foods.</description>
       <pubDate>Thu, 02 Oct 2025 00:00:00 GMT</pubDate>
-      <guid>https://diaryofceo.online/episodes/dr-robert-lustig.html</guid>
-      <category>Health & Body</category>
+      <guid isPermaLink="false">https://diaryofceo.online/episodes/dr-robert-lustig.html</guid>
+      <category>Health &amp; Body</category>
     </item>
     <item>
-      <title><![CDATA[Atheist vs Christian vs Spiritualist!]]></title>
-      <link>https://diaryofceo.online/episodes/multiple-guests.html</link>
-      <description><![CDATA[Three perspectives debate purpose and meaning.]]></description>
+      <title>Multiple Guests · Religion, Philosophy, and Meaning</title>
+      <link>https://diaryofceo.online/episodes/multiple-guests</link>
+      <description>Independent notes on Multiple Guests covering Religion, Philosophy, and Meaning. We have not confirmed a matching podcast recording.</description>
       <pubDate>Mon, 29 Sep 2025 00:00:00 GMT</pubDate>
-      <guid>https://diaryofceo.online/episodes/multiple-guests.html</guid>
-      <category>Mind & Psychology, Happiness & Fulfillment</category>
+      <guid isPermaLink="false">https://diaryofceo.online/episodes/multiple-guests.html</guid>
+      <category>Mind &amp; Psychology, Happiness &amp; Fulfillment</category>
     </item>
     <item>
-      <title><![CDATA[Shaolin Warrior Monk: The Hidden Epidemic Nobody Is Talking About!]]></title>
-      <link>https://diaryofceo.online/episodes/shi-heng-yi.html</link>
-      <description><![CDATA[Shaolin master discusses modern habits killing millions.]]></description>
+      <title>Shi Heng Yi · Discipline and attention | Diary of a CEO</title>
+      <link>https://diaryofceo.online/episodes/shi-heng-yi</link>
+      <description>Shaolin teacher Shi Heng Yi describes his daily practice and how he approaches distraction, discomfort and the impulse to react.</description>
       <pubDate>Sun, 28 Sep 2025 00:00:00 GMT</pubDate>
-      <guid>https://diaryofceo.online/episodes/shi-heng-yi.html</guid>
-      <category>Mind & Psychology, Health & Body</category>
+      <guid isPermaLink="false">https://diaryofceo.online/episodes/shi-heng-yi.html</guid>
+      <category>Mind &amp; Psychology, Health &amp; Body</category>
     </item>
     <item>
-      <title><![CDATA[Evy Poumpouras: Secret Agent's Guide To Reading People!]]></title>
-      <link>https://diaryofceo.online/episodes/evy-poumpouras.html</link>
-      <description><![CDATA[Former Secret Service agent reveals persuasion secrets.]]></description>
+      <title>Evy Poumpouras · Listening for signs of deception</title>
+      <link>https://diaryofceo.online/episodes/evy-poumpouras</link>
+      <description>Former Secret Service agent Evy Poumpouras discusses how she approached interviews, what she listened for and how she responded to conflicting accounts.</description>
       <pubDate>Thu, 25 Sep 2025 00:00:00 GMT</pubDate>
-      <guid>https://diaryofceo.online/episodes/evy-poumpouras.html</guid>
-      <category>Success & Productivity, Mind & Psychology</category>
+      <guid isPermaLink="false">https://diaryofceo.online/episodes/evy-poumpouras.html</guid>
+      <category>Success &amp; Productivity, Mind &amp; Psychology</category>
     </item>
     <item>
-      <title><![CDATA[Secret Agent: Never Be Yourself At Work! - Evy Poumpouras]]></title>
-      <link>https://diaryofceo.online/episodes/evy-poumpouras.html</link>
-      <description><![CDATA[Former Secret Agent reveals how authenticity can sabotage your leadership.]]></description>
+      <title>Natalie Dawson · How a business scales beyond its founder</title>
+      <link>https://diaryofceo.online/episodes/natalie-dawson</link>
+      <description>Natalie Dawson explains what changes when a founder moves from making every decision to hiring managers and setting expectations for a larger team.</description>
       <pubDate>Mon, 22 Sep 2025 00:00:00 GMT</pubDate>
-      <guid>https://diaryofceo.online/episodes/evy-poumpouras.html</guid>
-      <category>Success & Productivity, Mind & Psychology</category>
+      <guid isPermaLink="false">https://diaryofceo.online/episodes/natalie-dawson.html</guid>
+      <category>Money &amp; Business, Success &amp; Productivity</category>
     </item>
     <item>
-      <title><![CDATA[Natalie Dawson: The PPF Framework!]]></title>
-      <link>https://diaryofceo.online/episodes/natalie-dawson.html</link>
-      <description><![CDATA[9-figure business builder reveals PPF framework.]]></description>
-      <pubDate>Mon, 22 Sep 2025 00:00:00 GMT</pubDate>
-      <guid>https://diaryofceo.online/episodes/natalie-dawson.html</guid>
-      <category>Money & Business, Success & Productivity</category>
-    </item>
-    <item>
-      <title><![CDATA[Matthew McConaughey: The Dark Side of Fame!]]></title>
-      <link>https://diaryofceo.online/episodes/matthew-mcconaughey-the-dark-side-of-fame.html</link>
-      <description><![CDATA[Matthew opens up about fame's dark side and turning down $14.5 million.]]></description>
+      <title>Matthew McConaughey · Success and a sense of direction | Key ideas</title>
+      <link>https://diaryofceo.online/episodes/matthew-mcconaughey-the-dark-side-of-fame</link>
+      <description>Explore “Success and a sense of direction” with Matthew McConaughey. Read the extended notes and compare them with the original recording on The Diary of a CEO.</description>
       <pubDate>Mon, 15 Sep 2025 00:00:00 GMT</pubDate>
-      <guid>https://diaryofceo.online/episodes/matthew-mcconaughey-the-dark-side-of-fame.html</guid>
-      <category>Success & Productivity, Happiness & Fulfillment</category>
+      <guid isPermaLink="false">https://diaryofceo.online/episodes/matthew-mcconaughey-the-dark-side-of-fame.html</guid>
+      <category>Success &amp; Productivity, Happiness &amp; Fulfillment</category>
     </item>
     <item>
-      <title><![CDATA[Matthew McConaughey: The Silent Crisis!]]></title>
-      <link>https://diaryofceo.online/episodes/matthew-mcconaughey-the-dark-side-of-fame.html</link>
-      <description><![CDATA[Oscar winner discusses masculinity crisis and meaning.]]></description>
-      <pubDate>Mon, 15 Sep 2025 00:00:00 GMT</pubDate>
-      <guid>https://diaryofceo.online/episodes/matthew-mcconaughey-the-dark-side-of-fame.html</guid>
-      <category>Mind & Psychology, Success & Productivity</category>
-    </item>
-    <item>
-      <title><![CDATA[Alan Aragon: The REAL Truth About Fitness!]]></title>
-      <link>https://diaryofceo.online/episodes/alan-aragon.html</link>
-      <description><![CDATA[Nutrition expert debunks fitness myths with real science.]]></description>
+      <title>Alan Aragon · The fat loss debate | Diary of a CEO</title>
+      <link>https://diaryofceo.online/episodes/alan-aragon</link>
+      <description>Alan Aragon discusses how he evaluates claims about belly fat, energy intake and exercise. The interview asks what a change on the scale can actually tell us.</description>
       <pubDate>Mon, 08 Sep 2025 00:00:00 GMT</pubDate>
-      <guid>https://diaryofceo.online/episodes/alan-aragon.html</guid>
-      <category>Health & Body</category>
+      <guid isPermaLink="false">https://diaryofceo.online/episodes/alan-aragon.html</guid>
+      <category>Health &amp; Body</category>
     </item>
     <item>
-      <title><![CDATA[Dr. Pradip Jamnadas: Insulin Is Clotting Your Blood!]]></title>
-      <link>https://diaryofceo.online/episodes/dr-pradip-jamnadas.html</link>
-      <description><![CDATA[Cardiologist reveals insulin resistance dangers.]]></description>
+      <title>Dr. Pradip Jamnadas · Visceral fat and metabolism</title>
+      <link>https://diaryofceo.online/episodes/dr-pradip-jamnadas</link>
+      <description>Pradip Jamnadas discusses the distinction between visceral and subcutaneous fat, and why he asks about metabolic health in his cardiology practice.</description>
       <pubDate>Mon, 01 Sep 2025 00:00:00 GMT</pubDate>
-      <guid>https://diaryofceo.online/episodes/dr-pradip-jamnadas.html</guid>
-      <category>Health & Body</category>
+      <guid isPermaLink="false">https://diaryofceo.online/episodes/dr-pradip-jamnadas.html</guid>
+      <category>Health &amp; Body</category>
     </item>
     <item>
-      <title><![CDATA[Andrew & Jihi Bustamante: The CIA Tried To Ban This Story!]]></title>
-      <link>https://diaryofceo.online/episodes/andrew-bustamante-jihi-bustamante.html</link>
-      <description><![CDATA[CIA spy couple expose classified mission the agency buried.]]></description>
+      <title>Andrew Bustamante &amp; Jihi Bustamante · CIA, Espionage, and Truth</title>
+      <link>https://diaryofceo.online/episodes/andrew-bustamante-jihi-bustamante</link>
+      <description>Independent notes on Andrew Bustamante &amp; Jihi Bustamante covering CIA, Espionage, and Truth. We have not confirmed a matching podcast recording.</description>
       <pubDate>Thu, 28 Aug 2025 00:00:00 GMT</pubDate>
-      <guid>https://diaryofceo.online/episodes/andrew-bustamante-jihi-bustamante.html</guid>
-      <category>Mind & Psychology, Success & Productivity</category>
+      <guid isPermaLink="false">https://diaryofceo.online/episodes/andrew-bustamante-jihi-bustamante.html</guid>
+      <category>Mind &amp; Psychology, Success &amp; Productivity</category>
     </item>
     <item>
-      <title><![CDATA[Dr. Roman Yampolskiy: AI Will Never Be Safe!]]></title>
-      <link>https://diaryofceo.online/episodes/dr-roman-yampolskiy.html</link>
-      <description><![CDATA[AI safety researcher warns superintelligence is uncontrollable.]]></description>
+      <title>Dr. Roman Yampolskiy · AI safety and the future of work | Short notes</title>
+      <link>https://diaryofceo.online/episodes/dr-roman-yampolskiy</link>
+      <description>Short notes on “AI safety and the future of work” with Dr. Roman Yampolskiy. Find the original conversation and the ideas discussed in this listening guide.</description>
       <pubDate>Mon, 11 Aug 2025 00:00:00 GMT</pubDate>
-      <guid>https://diaryofceo.online/episodes/dr-roman-yampolskiy.html</guid>
-      <category>Technology & Future</category>
+      <guid isPermaLink="false">https://diaryofceo.online/episodes/dr-roman-yampolskiy.html</guid>
+      <category>Technology &amp; Future</category>
     </item>
     <item>
-      <title><![CDATA[Money Making Experts Roundtable: The 3-Step Offer Formula!]]></title>
-      <link>https://diaryofceo.online/episodes/alex-hormozi-codie-sanchez-daniel-priestley.html</link>
-      <description><![CDATA[Three money experts reveal the blueprint for turning $1,000 into $100K.]]></description>
+      <title>Alex Hormozi, Codie Sanchez, Daniel Priestley | Independent reading notes</title>
+      <link>https://diaryofceo.online/episodes/alex-hormozi-codie-sanchez-daniel-priestley</link>
+      <description>Independent notes on Alex Hormozi, Codie Sanchez, Daniel Priestley covering Entrepreneurship and Scale. We have not confirmed a matching podcast recording.</description>
       <pubDate>Thu, 07 Aug 2025 00:00:00 GMT</pubDate>
-      <guid>https://diaryofceo.online/episodes/alex-hormozi-codie-sanchez-daniel-priestley.html</guid>
-      <category>Money & Business</category>
+      <guid isPermaLink="false">https://diaryofceo.online/episodes/alex-hormozi-codie-sanchez-daniel-priestley.html</guid>
+      <category>Money &amp; Business</category>
     </item>
     <item>
-      <title><![CDATA[Financial Expert: Passive Income Is A Scam! - Morgan Housel]]></title>
-      <link>https://diaryofceo.online/episodes/morgan-housel.html</link>
-      <description><![CDATA[Morgan Housel shares lessons on Warren Buffett, Elon Musk, and money trauma.]]></description>
+      <title>Morgan Housel on Money | Diary of a CEO Summary</title>
+      <link>https://diaryofceo.online/episodes/morgan-housel</link>
+      <description>Morgan Housel discusses how personal history shapes decisions about saving, owning a home and deciding how much money feels like enough.</description>
       <pubDate>Fri, 01 Aug 2025 00:00:00 GMT</pubDate>
-      <guid>https://diaryofceo.online/episodes/morgan-housel.html</guid>
-      <category>Money & Business</category>
+      <guid isPermaLink="false">https://diaryofceo.online/episodes/morgan-housel.html</guid>
+      <category>Money &amp; Business</category>
     </item>
     <item>
-      <title><![CDATA[Dr. Andrew Koutnik: Ketones Are The Future!]]></title>
-      <link>https://diaryofceo.online/episodes/dr-andrew-koutnik.html</link>
-      <description><![CDATA[NASA scientist reveals ketone performance benefits.]]></description>
+      <title>Dr. Andrew Koutnik · Living with diabetes and studying diet</title>
+      <link>https://diaryofceo.online/episodes/dr-andrew-koutnik</link>
+      <description>Andrew Koutnik discusses his experience with type 1 diabetes and the questions about nutrition and metabolism that led him into research.</description>
       <pubDate>Mon, 28 Jul 2025 00:00:00 GMT</pubDate>
-      <guid>https://diaryofceo.online/episodes/dr-andrew-koutnik.html</guid>
-      <category>Health & Body</category>
+      <guid isPermaLink="false">https://diaryofceo.online/episodes/dr-andrew-koutnik.html</guid>
+      <category>Health &amp; Body</category>
     </item>
     <item>
-      <title><![CDATA[Ex-Google Exec (Mo Gawdat): The Next 15 Years Will Be Hell!]]></title>
-      <link>https://diaryofceo.online/episodes/mo-gawdat.html</link>
-      <description><![CDATA[Mo Gawdat warns AI will cause global collapse and only 5 jobs will remain.]]></description>
+      <title>Mo Gawdat · Stress and expectations | Diary of a CEO</title>
+      <link>https://diaryofceo.online/episodes/mo-gawdat</link>
+      <description>Mo Gawdat explains how he thinks about stress, the expectations people put on themselves and what changed his own response to pressure.</description>
       <pubDate>Fri, 25 Jul 2025 00:00:00 GMT</pubDate>
-      <guid>https://diaryofceo.online/episodes/mo-gawdat.html</guid>
-      <category>Technology & Future, Happiness & Fulfillment</category>
+      <guid isPermaLink="false">https://diaryofceo.online/episodes/mo-gawdat.html</guid>
+      <category>Technology &amp; Future, Happiness &amp; Fulfillment</category>
     </item>
     <item>
-      <title><![CDATA[Top Psychologist (Donald Hoffman): Seeing True Reality Would Kill You!]]></title>
-      <link>https://diaryofceo.online/episodes/donald-hoffman.html</link>
-      <description><![CDATA[Donald Hoffman explains that our sensory systems evolved to hide objective reality.]]></description>
+      <title>Donald Hoffman · Can we trust our senses? | Diary of a CEO</title>
+      <link>https://diaryofceo.online/episodes/donald-hoffman</link>
+      <description>Donald Hoffman sets out his theory that perception evolved to help us act. Bartlett asks what that would mean for our everyday picture of reality.</description>
       <pubDate>Fri, 18 Jul 2025 00:00:00 GMT</pubDate>
-      <guid>https://diaryofceo.online/episodes/donald-hoffman.html</guid>
-      <category>Mind & Psychology</category>
+      <guid isPermaLink="false">https://diaryofceo.online/episodes/donald-hoffman.html</guid>
+      <category>Mind &amp; Psychology</category>
     </item>
     <item>
-      <title><![CDATA[Eric Weinstein: The Collapse Has Already Started!]]></title>
-      <link>https://diaryofceo.online/episodes/eric-weinstein.html</link>
-      <description><![CDATA[Harvard physicist warns about AI, science corruption, and societal collapse.]]></description>
+      <title>Eric Weinstein · Trust in public institutions</title>
+      <link>https://diaryofceo.online/episodes/eric-weinstein</link>
+      <description>Eric Weinstein explains why he has lost confidence in some public institutions and what he thinks is at stake when experts disagree in public.</description>
       <pubDate>Mon, 14 Jul 2025 00:00:00 GMT</pubDate>
-      <guid>https://diaryofceo.online/episodes/eric-weinstein.html</guid>
-      <category>Technology & Future, Mind & Psychology</category>
+      <guid isPermaLink="false">https://diaryofceo.online/episodes/eric-weinstein.html</guid>
+      <category>Technology &amp; Future, Mind &amp; Psychology</category>
     </item>
     <item>
-      <title><![CDATA[Dr. Yvonne Burkart: Your Products Are Toxic!]]></title>
-      <link>https://diaryofceo.online/episodes/dr-yvonne-burkart.html</link>
-      <description><![CDATA[Toxicologist exposes dangerous household products.]]></description>
+      <title>Dr. Yvonne Burkart · Everyday chemical exposure</title>
+      <link>https://diaryofceo.online/episodes/dr-yvonne-burkart</link>
+      <description>Yvonne Burkart brings a toxicologist’s perspective to household products, personal exposure and the questions people ask about fertility.</description>
       <pubDate>Mon, 14 Jul 2025 00:00:00 GMT</pubDate>
-      <guid>https://diaryofceo.online/episodes/dr-yvonne-burkart.html</guid>
-      <category>Health & Body</category>
+      <guid isPermaLink="false">https://diaryofceo.online/episodes/dr-yvonne-burkart.html</guid>
+      <category>Health &amp; Body</category>
     </item>
     <item>
-      <title><![CDATA[You're Supposed to Feel Lost! - David Epstein]]></title>
-      <link>https://diaryofceo.online/episodes/david-epstein.html</link>
-      <description><![CDATA[David Epstein explains why exploring multiple paths leads to more fulfillment.]]></description>
+      <title>David Epstein · The limits of early specialisation</title>
+      <link>https://diaryofceo.online/episodes/david-epstein</link>
+      <description>David Epstein examines the popular ten-thousand-hour rule and asks when broad experience may help people learn more than narrow practice.</description>
       <pubDate>Sat, 12 Jul 2025 00:00:00 GMT</pubDate>
-      <guid>https://diaryofceo.online/episodes/david-epstein.html</guid>
-      <category>Success & Productivity</category>
+      <guid isPermaLink="false">https://diaryofceo.online/episodes/david-epstein.html</guid>
+      <category>Success &amp; Productivity</category>
     </item>
     <item>
-      <title><![CDATA[Dr. Anil Seth Returns: Your Brain Is Faking Reality!]]></title>
-      <link>https://diaryofceo.online/episodes/anil-seth.html</link>
-      <description><![CDATA[Neuroscientist proves anxiety is a predictive error.]]></description>
+      <title>Anil Seth | Notes on Consciousness and Perception</title>
+      <link>https://diaryofceo.online/episodes/anil-seth</link>
+      <description>Explore consciousness and perception with notes on Anil Seth and related interviews. We have not confirmed a matching podcast recording with Seth.</description>
       <pubDate>Mon, 07 Jul 2025 00:00:00 GMT</pubDate>
-      <guid>https://diaryofceo.online/episodes/anil-seth.html</guid>
-      <category>Mind & Psychology</category>
+      <guid isPermaLink="false">https://diaryofceo.online/episodes/anil-seth.html</guid>
+      <category>Mind &amp; Psychology</category>
     </item>
   </channel>
 </rss>

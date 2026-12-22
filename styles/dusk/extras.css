@@ -1,0 +1,100 @@
+/* The shared reader tools are also injected on the older article templates. */
+body .doac-streak-banner, body .doac-progress {
+  max-width: var(--reading);
+  margin: var(--space-md) auto;
+  padding: var(--space-sm) var(--space-md);
+  background: var(--color-paper-2);
+  border: var(--rule);
+  border-radius: var(--radius-inner);
+  color: var(--color-ink-2);
+  font: 400 var(--text-sm)/1.5 var(--font-body);
+}
+body .doac-streak-banner { width: fit-content; }
+body .doac-streak-banner button {
+  min-width: 44px; min-height: 44px; background: none; border: none; color: var(--color-accent);
+  font-size: var(--text-lg); cursor: pointer; vertical-align: middle;
+}
+body .doac-progress { text-align: left; }
+body .doac-progress .doac-progress-info {
+  color: var(--color-ink-2);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-xs);
+  font-size: var(--text-sm);
+}
+body .doac-progress .doac-progress-info strong { color: var(--color-accent); }
+body .doac-progress .doac-progress-bar { background-color: var(--thin); height: 4px; margin: var(--space-xs) 0; }
+body .doac-progress .doac-progress-fill { height: 100%; background: var(--color-accent); transition: none; }
+body .doac-progress small { font-size: var(--text-xs); color: var(--color-muted); }
+html:has(#doac-nl-overlay[open]) { overflow-y: hidden; }
+#doac-nl-overlay {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  width: min(28rem, calc(100% - var(--gutter) * 2));
+  max-width: none;
+  max-height: 90dvh;
+  padding: 0;
+  background: var(--color-paper-2);
+  border: var(--glass-rule);
+  border-radius: var(--radius-card);
+  box-shadow: var(--glass-hi), var(--shadow-card);
+  color: var(--color-ink);
+  text-align: left;
+  line-height: 1.55;
+}
+#doac-nl-overlay::backdrop { background: var(--screen); -webkit-backdrop-filter: blur(5px); backdrop-filter: blur(5px); }
+#doac-nl-popup { display: grid; gap: var(--space-md); padding: var(--space-xl) var(--space-lg) var(--space-lg); position: relative; }
+#doac-nl-popup #doac-nl-close {
+  position: absolute;
+  top: var(--space-xs);
+  right: var(--space-xs);
+  display: grid;
+  place-items: center;
+  border: 0;
+  color: var(--color-ink-2);
+  font: 400 1.75rem/1 var(--font-body);
+  height: 44px;
+  width: 44px;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  padding: 0;
+  cursor: pointer;
+}
+#doac-nl-popup #doac-nl-close:hover { background: var(--soft); }
+#doac-nl-popup #doac-nl-title {
+  color: var(--color-ink);
+  font: 500 1.875rem/1.12 var(--font-display);
+  letter-spacing: var(--tracking-display);
+  text-align: left;
+  margin: 0 var(--space-lg) 0 0;
+  padding: 0;
+  border: 0;
+}
+#doac-nl-popup p { margin: 0; color: var(--color-ink-2); font: 400 var(--text-md)/1.55 var(--font-body); }
+#doac-nl-popup .doac-nl-proof { color: var(--color-muted); font-size: var(--text-sm); }
+#doac-nl-popup #doac-nl-success { color: var(--color-accent); }
+#doac-nl-popup #doac-nl-form { display: grid; gap: var(--space-sm); padding: 0; margin: 0; }
+#doac-nl-popup #doac-nl-form :is(input, button) {
+  width: 100%;
+  height: 48px;
+  margin: 0;
+  padding: 0 var(--space-md);
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--field-border);
+  background: var(--color-paper);
+  font: 400 var(--text-md)/1.4 var(--font-body);
+  color: var(--color-ink);
+}
+#doac-nl-popup #doac-nl-form input::placeholder { color: var(--color-muted); }
+#doac-nl-popup #doac-nl-form button {
+  background: var(--color-accent);
+  color: var(--color-accent-ink);
+  border: 0;
+  font-weight: 600;
+  cursor: pointer;
+}
+#doac-nl-popup #doac-nl-form button:hover { background-color: var(--color-accent-hi); }
+#doac-nl-popup #doac-nl-form button:disabled { color: var(--color-muted); background: var(--color-paper-3); cursor: progress; }
+#doac-nl-popup #doac-nl-form button:active { transform: translateY(1px); }

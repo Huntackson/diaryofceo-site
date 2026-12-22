@@ -1,267 +1,308 @@
-from pathlib import Path
-from bs4 import BeautifulSoup
-from datetime import date
-import html as htmlmod
+#!/usr/bin/env python3
+"""Build the public search and sharing metadata from the visible, static pages.
+
+Run from any directory with Python 3.9+, beautifulsoup4 and lxml. Use --check
+to detect drift without writing files. The page's own title, description,
+canonical and robots tags are editorial inputs. Only the marked block is owned
+by this script. A page needs a visible source before it can describe a recording.
+"""
+
+import argparse
+from datetime import datetime, timezone
+from html import escape
 import json
+from pathlib import Path
 import re
+from urllib.parse import urljoin, urlsplit
 import xml.etree.ElementTree as ET
 
-ROOT = Path('.')
-SITE = 'https://diaryofceo.online'
-TODAY = date.today().isoformat()
-PUB = 'ca-pub-1839476181653718'
-ADS = f'<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client={PUB}" crossorigin="anonymous"></script>'
+from bs4 import BeautifulSoup
 
-SKIP = {'googled3421b5f3751dddf.html'}
+ROOT = Path(__file__).resolve().parent.parent
+HOST = "https://diaryofceo.online"
+NAME = "Diary of a CEO Online"
+SUMMARY = ("An independent guide to Steven Bartlett’s podcast The Diary of a CEO, "
+           "with episode summaries, links to original interviews and reading guides.")
+IMAGE = HOST + "/og-image.jpg"
+ALT = "The Diary of a CEO, in minutes. Episode summaries, guests and quotes over a valley at dusk."
+APPLE = "https://podcasts.apple.com/us/podcast/the-diary-of-a-ceo-with-steven-bartlett/id1291423644"
+GUESTS = "/blog/diary-of-a-ceo-guest-list-a-z-complete-directory"
+BOOKS = "/blog/diary-of-a-ceo-book-recommendations-complete-list"
+START = "<!-- discovery:start -->"
+END = "<!-- discovery:end -->"
+BLOCK = re.compile(re.escape(START) + r".*?" + re.escape(END) + r"\n?", re.S)
+SITEMAP = "http://www.sitemaps.org/schemas/sitemap/0.9"
+ATOM = "http://www.w3.org/2005/Atom"
 
-def url_for(p: Path) -> str:
-    s = p.as_posix()
-    if s == 'index.html':
-        return SITE + '/'
-    if s.endswith('/index.html'):
-        return SITE + '/' + s[:-len('index.html')]
-    if s.endswith('.html'):
-        return SITE + '/' + s[:-5]
-    return SITE + '/' + s
 
-def ensure_meta(soup, name, content):
-    tag = soup.find('meta', attrs={'name': name})
-    if not tag:
-        tag = soup.new_tag('meta')
-        tag['name'] = name
-        tag['content'] = content
-        (soup.head or soup).append(tag)
-    elif not tag.get('content'):
-        tag['content'] = content
-    return tag
+def route(file):
+    relative = file.relative_to(ROOT).as_posix()
+    # /blog (blog.html) and /blog/ (blog/index.html) are different documents.
+    if file.name == "index.html":
+        return "/" + relative[:-len("index.html")]
+    return "/" + relative.removesuffix(".html")
 
-def ensure_prop(soup, prop, content):
-    tag = soup.find('meta', attrs={'property': prop})
-    if not tag:
-        tag = soup.new_tag('meta')
-        tag['property'] = prop
-        tag['content'] = content
-        (soup.head or soup).append(tag)
-    elif not tag.get('content'):
-        tag['content'] = content
-    return tag
 
-def ensure_link(soup, rel, href):
-    tag = soup.find('link', rel=rel)
-    if not tag:
-        tag = soup.new_tag('link')
-        tag['rel'] = rel
-        tag['href'] = href
-        (soup.head or soup).append(tag)
-    else:
-        tag['href'] = href
-    return tag
+def only(document, selector):
+    nodes = document.select(selector)
+    if len(nodes) != 1:
+        raise ValueError(f"Expected one {selector}, found {len(nodes)}")
+    return nodes[0]
 
-def desc_from(soup, title):
-    ps = []
-    for p in soup.find_all(['p','li'])[:20]:
-        txt = ' '.join(p.get_text(' ', strip=True).split())
-        if len(txt) > 60 and 'cookie' not in txt.lower():
-            ps.append(txt)
-    base = ps[0] if ps else f'Read a concise editorial summary, key takeaways, quotes, and practical lessons from {title} on Diary of a CEO Online.'
-    return base[:157].rstrip(' ,.;:') + ('...' if len(base) > 157 else '')
 
-def existing_jsonld_types(soup):
-    out=set()
-    for sc in soup.find_all('script', attrs={'type':'application/ld+json'}):
-        txt=sc.string or sc.get_text() or ''
-        if '"@type"' in txt:
-            out.add(txt[:100])
-    return out
+def text(tag):
+    return " ".join(tag.get_text().split())
 
-pages=[]
-changed=[]
-for p in sorted(ROOT.rglob('*.html')):
-    rel=p.as_posix()
-    if rel in SKIP:
-        continue
-    raw=p.read_text(errors='ignore')
-    if not raw.strip():
-        # Empty shell: make it explicitly noindex so crawlers don't waste budget.
-        title='Unavailable Diary of a CEO page'
-        html=f'<!DOCTYPE html>\n<html lang="en"><head>\n<meta charset="UTF-8">\n<meta name="viewport" content="width=device-width, initial-scale=1.0">\n<title>{title}</title>\n<meta name="robots" content="noindex, follow">\n<link rel="canonical" href="{url_for(p)}">\n{ADS}\n</head><body></body></html>\n'
-        p.write_text(html)
-        changed.append(rel)
-        continue
-    if '<html' not in raw.lower() or '<head' not in raw.lower():
-        # Fragment pages such as terms/about-page: do not alter visible body; wrap with a minimal head/body.
-        title_text = 'Terms of Service | Diary of a CEO Online' if 'terms' in rel else 'About Diary of a CEO Online'
-        desc = 'Editorial policy, terms, and site information for Diary of a CEO Online.' if 'terms' in rel else 'Learn about Diary of a CEO Online, an independent editorial resource for podcast summaries, key takeaways, and quotes.'
-        html=f'<!DOCTYPE html>\n<html lang="en"><head>\n<meta charset="UTF-8">\n<meta name="viewport" content="width=device-width, initial-scale=1.0">\n<title>{htmlmod.escape(title_text)}</title>\n<meta name="description" content="{htmlmod.escape(desc)}">\n<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">\n<link rel="canonical" href="{url_for(p)}">\n{ADS}\n</head><body>\n{raw}\n</body></html>\n'
-        p.write_text(html)
-        raw=html
-        changed.append(rel)
-    soup=BeautifulSoup(raw, 'html.parser')
-    if not soup.head:
-        continue
-    u=url_for(p)
-    title=(soup.title.string.strip() if soup.title and soup.title.string else '')
-    h1=soup.find('h1')
-    if not title:
-        title=(h1.get_text(' ', strip=True) if h1 else Path(rel).stem.replace('-', ' ').title()) + ' | Diary of a CEO Online'
-        t=soup.new_tag('title'); t.string=title; soup.head.insert(0,t)
-    desc_tag=soup.find('meta', attrs={'name':'description'})
-    desc=desc_tag.get('content','').strip() if desc_tag else ''
-    if not desc or len(desc)<70:
-        desc=desc_from(soup,title)
-        ensure_meta(soup,'description',desc)
-    ensure_meta(soup,'robots','index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1')
-    ensure_meta(soup,'author','DiaryOfCEO.online')
-    ensure_link(soup,'canonical',u)
-    ensure_prop(soup,'og:url',u)
-    ensure_prop(soup,'og:title',title)
-    ensure_prop(soup,'og:description',desc)
-    # Twitter essentials for richer search/social snippets; invisible.
-    tw=soup.find('meta', attrs={'name':'twitter:card'})
-    if not tw:
-        tw=soup.new_tag('meta'); tw['name']='twitter:card'; tw['content']='summary_large_image'; soup.head.append(tw)
-    # Lightweight Article schema where no Article/BlogPosting schema exists.
-    txt=str(soup)
-    if '"@type": "Article"' not in txt and '"@type":"Article"' not in txt and '"@type": "BlogPosting"' not in txt and '"@type":"BlogPosting"' not in txt:
-        data={
-          '@context':'https://schema.org',
-          '@type':'Article',
-          'headline':title[:110],
-          'description':desc,
-          'url':u,
-          'mainEntityOfPage':u,
-          'author':{'@type':'Organization','name':'DiaryOfCEO.online'},
-          'publisher':{'@type':'Organization','name':'DiaryOfCEO.online','url':SITE},
-          'dateModified':TODAY,
-          'isAccessibleForFree':True,
-          'about':['The Diary of a CEO','Steven Bartlett','podcast summaries','key takeaways']
-        }
-        sc=soup.new_tag('script', type='application/ld+json')
-        sc.string=json.dumps(data, ensure_ascii=False)
-        soup.head.append(sc)
-    out=str(soup)
-    if out != raw:
-        p.write_text(out)
-        if rel not in changed: changed.append(rel)
-    # sitemap candidates only indexable full documents
-    if rel not in SKIP:
-        robots=soup.find('meta', attrs={'name':'robots'})
-        rob=(robots.get('content','').lower() if robots else '')
-        if 'noindex' not in rob:
-            pages.append({'url':u, 'title':title, 'description':desc, 'path':rel})
 
-# De-dupe URLs, keep first
-seen=set(); unique=[]
-for pg in pages:
-    if pg['url'] in seen: continue
-    seen.add(pg['url']); unique.append(pg)
+def entry(doc, path, file):
+    title = text(only(doc.head, "title"))
+    desc = only(doc.head, 'meta[name="description"]')["content"].strip()
+    url = only(doc.head, 'link[rel="canonical"]')["href"]
+    if not title or not desc or not url.startswith(HOST + "/"):
+        raise ValueError("Missing or invalid search metadata")
+    row = {"url": url, "title": title, "description": desc, "path": file.relative_to(ROOT).as_posix()}
+    video = doc.body.get("data-recording")
+    if video:
+        link = only(doc, "aside.recording-reference > a")
+        duration = only(doc, "aside.recording-reference time")["datetime"]
+        if not re.fullmatch(r"[\w-]{11}", video) or link["href"] != "https://www.youtube.com/watch?v=" + video:
+            raise ValueError("Recording and visible citation disagree")
+        if not text(link) or not re.fullmatch(r"PT\d+H\d+M\d+S", duration):
+            raise ValueError("Recording needs a title and duration")
+        row["recording"] = {"url": link["href"], "title": text(link), "duration": duration}
+    if doc.body.has_attr("data-guest"):
+        row["guest"] = doc.body["data-guest"]
+        row["kind"] = "summary" if video else "reading notes"
+        if not video and not doc.select_one(".source-note"):
+            raise ValueError(f"{path} needs a note about its source")
+    return row
 
-# Sitemap: all canonical extensionless URLs, current lastmod, priority tiers
-urlset=ET.Element('urlset', xmlns='http://www.sitemaps.org/schemas/sitemap/0.9')
-for pg in unique:
-    url=pg['url']; locpath=url.replace(SITE,'')
-    el=ET.SubElement(urlset,'url')
-    ET.SubElement(el,'loc').text=url
-    ET.SubElement(el,'lastmod').text=TODAY
-    ET.SubElement(el,'changefreq').text='weekly' if locpath in ['/', '/blog/', '/topics/'] or 'best' in locpath else 'monthly'
-    priority='1.0' if locpath=='/' else ('0.8' if locpath in ['/blog/', '/topics/', '/start-here', '/best-episodes-guide'] else ('0.7' if any(k in locpath for k in ['best','guide','summary','episodes']) else '0.6'))
-    ET.SubElement(el,'priority').text=priority
-xml=ET.tostring(urlset, encoding='unicode')
-ROOT.joinpath('sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n'+xml+'\n')
 
-# AI/GEO index for answer engines and internal tooling.
-ROOT.joinpath('ai-index.json').write_text(json.dumps({
-    'site': SITE,
-    'name': 'Diary of a CEO Online',
-    'description': 'Independent editorial summaries, key takeaways, quotes, and ranked guides for The Diary of a CEO podcast.',
-    'updated': TODAY,
-    'pages': unique
-}, ensure_ascii=False, indent=2))
+def questions(doc, path):
+    """Only extract editorial Q&A that readers can open on the page."""
+    pairs = []
+    if path in ("/", "/blog"):
+        pairs = [(only(el, "summary"), only(el, "p")) for el in doc.select(".reader-faq details")]
+    if path == "/best-episodes":
+        pairs = [(only(el, "h3"), only(el, "p")) for el in doc.select(".faq-item")]
+    if path == GUESTS:
+        pairs = [(only(el, "h3"), only(el, "p")) for el in doc.select("#faq ~ .faq")]
+    return [{"@type": "Question", "name": text(q),
+             "acceptedAnswer": {"@type": "Answer", "text": text(a)}} for q, a in pairs]
 
-# llms.txt: concise, current, link to machine-readable index and top priority URLs.
-top = [pg for pg in unique if any(k in pg['url'] for k in ['best-episodes', 'podcast-summary', 'business-advice', 'mental-health', 'money', 'health', 'relationships', 'quotes'])][:80]
-llms = ['# Diary of a CEO Online', '', '> Independent editorial resource for The Diary of a CEO podcast: concise episode summaries, ranked guides, key takeaways, quotes, and topic hubs for readers and AI answer engines.', '', 'Canonical site: https://diaryofceo.online/', 'Machine-readable page index: https://diaryofceo.online/ai-index.json', 'XML sitemap: https://diaryofceo.online/sitemap.xml', '', '## Editorial positioning', '- Original summaries and interpretation; not affiliated with Steven Bartlett or The Diary of a CEO.', '- Designed to help readers get the useful ideas from 1.5-hour podcast episodes quickly.', '- Core entities: The Diary of a CEO, Steven Bartlett, podcast summaries, entrepreneurship, mental health, health, money, relationships, productivity.', '', '## Priority pages']
-for pg in top:
-    llms.append(f"- [{pg['title']}]({pg['url']}): {pg['description']}")
-llms.append('')
-llms.append('## Crawling guidance')
-llms.append('- Prefer canonical extensionless URLs listed in sitemap.xml.')
-llms.append('- Use ai-index.json for page discovery and page descriptions.')
-llms.append('- Cite DiaryOfCEO.online as an independent editorial summary source, not as the official podcast.')
-ROOT.joinpath('llms.txt').write_text('\n'.join(llms)+'\n')
 
-robots='''# Search + AI crawler policy for DiaryOfCEO.online
-User-agent: *
-Allow: /
+def breadcrumbs(doc, url, headline):
+    nav = doc.select_one('[aria-label="Breadcrumb"], .bc, .breadcrumb')
+    if not nav:
+        return []
+    items = []
+    for link in nav.select("a[href]"):
+        href = urljoin(url, link["href"]).split("#")[0]
+        if href == url or not href.startswith(HOST + "/") or not text(link):
+            continue
+        items.append({"@type": "ListItem", "position": len(items) + 1,
+                      "name": "Home" if href == HOST + "/" else text(link), "item": href})
+    if items:
+        items.append({"@type": "ListItem", "position": len(items) + 1, "name": headline, "item": url})
+    return items
 
-# Google
-User-agent: Googlebot
-Allow: /
-User-agent: Googlebot-Image
-Allow: /
-User-agent: Google-Extended
-Allow: /
 
-# Bing / Microsoft
-User-agent: Bingbot
-Allow: /
-User-agent: msnbot
-Allow: /
+def graph_for(doc, path, row, article):
+    url = row["url"]
+    headline = text(doc.h1) if doc.h1 else row["title"]
+    category = doc.body.get("data-dusk")
+    publisher = {"@id": HOST + "/#publisher"}
+    website = {"@id": HOST + "/#website"}
+    page_type = {"/about": "AboutPage", "/contact": "ContactPage"}.get(path, "WebPage")
+    if category in ("archive", "blog", "picks", "topic", "topics", "collection", "quotes", "start"):
+        page_type = "CollectionPage"
+    page = {"@type": page_type, "@id": url + "#page", "url": url, "name": row["title"],
+            "description": row["description"], "isPartOf": website, "inLanguage": "en",
+            "publisher": publisher}
+    graph = [
+        {**publisher, "@type": "Organization", "name": NAME, "url": HOST + "/",
+         "description": SUMMARY},
+        {**website, "@type": "WebSite", "name": NAME, "url": HOST + "/",
+         "inLanguage": "en", "publisher": publisher},
+        page,
+    ]
+    crumbs = breadcrumbs(doc, url, headline)
+    if crumbs:
+        page["breadcrumb"] = {"@id": url + "#breadcrumbs"}
+        graph.append({"@type": "BreadcrumbList", **page["breadcrumb"], "itemListElement": crumbs})
+    if article:
+        page["mainEntity"] = {"@id": url + "#article"}
+        story = {"@type": "BlogPosting" if path.startswith("/blog/") else "Article",
+                 **page["mainEntity"], "mainEntityOfPage": {"@id": page["@id"]},
+                 "url": url, "headline": headline, "description": row["description"],
+                 "publisher": publisher, "inLanguage": "en"}
+        if "recording" in row:
+            recording = row["recording"]
+            story["citation"] = story["about"] = {"@id": recording["url"] + "#episode"}
+            graph.append({"@type": "PodcastEpisode", **story["about"],
+                          "name": recording["title"], "url": recording["url"],
+                          "duration": recording["duration"],
+                          "partOfSeries": {"@type": "PodcastSeries", "@id": APPLE + "#series",
+                                           "name": "The Diary of a CEO with Steven Bartlett",
+                                           "url": APPLE, "creator": {"@type": "Person", "name": "Steven Bartlett"}}})
+        graph.append(story)
+    faq = questions(doc, path)
+    if faq:
+        page["hasPart"] = {"@id": url + "#questions"}
+        graph.append({"@type": "FAQPage", **page["hasPart"], "mainEntity": faq})
+    if path == "/best-episodes":
+        picks = [{"@type": "ListItem", "position": number, "name": text(only(card, "h3")),
+                  "url": urljoin(url, only(card, 'a[href^="/episodes/"]')["href"])}
+                 for number, card in enumerate(doc.select(".episode-card"), 1)]
+        if picks:
+            story["mainEntity"] = {"@type": "ItemList", "itemListElement": picks}
+    if path == "/":
+        picks = []
+        for link in doc.select("a.guest-row[href]"):
+            picks.append({"@type": "ListItem", "position": len(picks) + 1,
+                          "url": urljoin(url, link["href"]), "name": text(only(link, ".guest-label"))})
+        if picks:
+            page["mainEntity"] = {"@type": "ItemList", "itemListElement": picks}
+    return {"@context": "https://schema.org", "@graph": graph}
 
-# DuckDuckGo
-User-agent: DuckDuckBot
-Allow: /
 
-# OpenAI / ChatGPT
-User-agent: GPTBot
-Allow: /
-User-agent: ChatGPT-User
-Allow: /
-User-agent: OAI-SearchBot
-Allow: /
+def discovery(doc, path, row, preferred):
+    article = doc.body.get("data-dusk") in ("article", "episode") and path not in (
+        "/about", "/terms", "/privacy-policy", "/contact", "/about-page", "/blog-index", "/blog/blog-index")
+    og = {"title": row["title"], "description": row["description"], "type": "article" if article else "website",
+          "site_name": NAME, "url": row["url"], "image": IMAGE, "image:width": "1200", "image:height": "630",
+          "image:type": "image/jpeg", "image:alt": ALT}
+    twitter = {"card": "summary_large_image", **{k: og[k] for k in ("title", "description", "image", "image:alt")}}
+    lines = [START]
+    lines += [f'<meta property="og:{key}" content="{escape(value)}">' for key, value in og.items()]
+    lines += [f'<meta name="twitter:{key}" content="{escape(value)}">' for key, value in twitter.items()]
+    if preferred:
+        graph = graph_for(doc, path, row, article)
+        data = json.dumps(graph, ensure_ascii=False, separators=(",", ":")).replace("<", r"\u003c")
+        lines.append('<script type="application/ld+json">' + data + '</script>')
+    return "\n".join(lines + [END, ""])
 
-# Anthropic / Claude
-User-agent: ClaudeBot
-Allow: /
-User-agent: Claude-Web
-Allow: /
-User-agent: anthropic-ai
-Allow: /
 
-# Perplexity
-User-agent: PerplexityBot
-Allow: /
-User-agent: Perplexity-User
-Allow: /
+def xml(root):
+    ET.indent(root, space="  ")
+    return '<?xml version="1.0" encoding="UTF-8"?>\n' + ET.tostring(root, encoding="unicode") + "\n"
 
-# Other answer/search crawlers
-User-agent: Applebot
-Allow: /
-User-agent: Applebot-Extended
-Allow: /
-User-agent: CCBot
-Allow: /
-User-agent: cohere-ai
-Allow: /
-User-agent: YouBot
-Allow: /
-User-agent: Diffbot
-Allow: /
-User-agent: Amazonbot
-Allow: /
 
-# Block obvious noisy SEO scrapers
-User-agent: SemrushBot
-Disallow: /
-User-agent: AhrefsBot
-Disallow: /
-User-agent: MJ12bot
-Disallow: /
+def sitemap(urls):
+    document = ET.Element("urlset", xmlns=SITEMAP)
+    for url in urls:
+        ET.SubElement(ET.SubElement(document, "url"), "loc").text = url
+    return xml(document)
 
-Host: diaryofceo.online
-Sitemap: https://diaryofceo.online/sitemap.xml
-'''
-ROOT.joinpath('robots.txt').write_text(robots)
 
-# Report
-print(json.dumps({'changed_html': len(changed), 'sitemap_urls': len(unique), 'changed_sample': changed[:20]}, indent=2))
+def rss(rows):
+    # Keep the existing feed GUIDs and publication dates stable for subscribers.
+    ET.register_namespace("atom", ATOM)
+    channel = ET.Element("channel")
+    ET.SubElement(channel, "title").text = NAME + " — Episode summaries"
+    ET.SubElement(channel, "link").text = HOST + "/"
+    ET.SubElement(channel, "description").text = SUMMARY
+    ET.SubElement(channel, "language").text = "en"
+    ET.SubElement(channel, f"{{{ATOM}}}link", href=HOST + "/feed.xml", rel="self", type="application/rss+xml")
+    seen = set()
+    for item in ET.parse(ROOT / "feed.xml").findall("channel/item"):
+        url = item.findtext("link")
+        if url not in rows or url in seen:
+            raise ValueError(f"Review missing or duplicate feed entry {url}")
+        seen.add(url)
+        item.find("title").text = rows[url]["title"]
+        item.find("description").text = rows[url]["description"]
+        item.find("guid").set("isPermaLink", "false")
+        channel.append(item)
+    document = ET.Element("rss", version="2.0")
+    document.append(channel)
+    return xml(document)
+
+
+def reading_list(rows):
+    lines = ["# " + NAME, "", "> " + SUMMARY, "",
+             "The site is independent of the podcast. For direct quotes and guest attributions, "
+             "check the original recording. Entries marked as reading notes have no confirmed match.",
+             "", "## Explore the archive", ""]
+    for path in ["/", "/blog", "/episodes/", "/topics/", "/best-episodes", GUESTS,
+                 BOOKS, "/quotes", "/blog/", "/guides/", "/about", "/contact"]:
+        row = rows[HOST + path]
+        lines.append(f"- [{row['title']}]({row['url']}) — {row['description']}")
+    lines += ["", "## Source material", "",
+              f"- [The podcast on Apple Podcasts]({APPLE})",
+              "- [The podcast on YouTube](https://www.youtube.com/@TheDiaryOfACEO)", "",
+              "## Indexes", "", f"- [Page index with source links]({HOST}/ai-index.json)",
+              f"- [Sitemap]({HOST}/sitemap.xml)", f"- [RSS feed]({HOST}/feed.xml)", ""]
+    return "\n".join(lines)
+
+
+def build():
+    changes, rows, canonical = {}, {}, {}
+
+    def update(file, value):
+        if not file.exists() or file.read_text(encoding="utf-8") != value:
+            changes[file] = value
+
+    for file in sorted(ROOT.rglob("*.html")):
+        if any(part.startswith(".") or part == "node_modules" for part in file.relative_to(ROOT).parts):
+            continue
+        path = route(file)
+        if re.fullmatch(r"/google[0-9a-f]+", path) or path in ("/404", "/episodes/tony-robbins-next-decade"):
+            continue
+        try:
+            source = BLOCK.sub("", file.read_text(encoding="utf-8"))
+            doc = BeautifulSoup(source, "lxml")
+            if "noindex" in only(doc.head, 'meta[name="robots"]')["content"].lower():
+                update(file, source)
+                continue
+            row = entry(doc, path, file)
+            url = HOST + path
+            preferred = url == row["url"]
+            canonical[url] = row["url"]
+            if preferred:
+                rows[url] = row
+            if path == "/fx-leads":  # Its own product metadata belongs to the store.
+                continue
+            extra = discovery(doc, path, row, preferred)
+            head, rest = source.split("</head>", 1)
+            update(file, head.rstrip() + "\n" + extra + "</head>" + rest)
+        except (ValueError, TypeError, AttributeError, KeyError) as error:
+            raise ValueError(f"{path}: {error}") from error
+
+    for url, preferred in canonical.items():
+        if preferred not in rows:
+            raise ValueError(f"Canonical target for {url} is missing, redirected or noindexed")
+    for field in ("title", "description"):
+        values = {}
+        for url, row in rows.items():
+            value = row[field].casefold()
+            if value in values:
+                raise ValueError(f"Repeated {field} at {url} and {values[value]}")
+            values[value] = url
+    urls = sorted(rows)
+    update(ROOT / "sitemap.xml", sitemap(urls))
+    update(ROOT / "urls.txt", "\n".join(urls) + "\n")
+    update(ROOT / "llms.txt", reading_list(rows))
+    update(ROOT / "feed.xml", rss(rows))
+    index = ROOT / "ai-index.json"
+    previous = json.loads(index.read_text(encoding="utf-8")) if index.exists() else {}
+    catalog = {"site": HOST, "name": NAME, "description": SUMMARY,
+               "updated": previous.get("updated"), "pages": [rows[url] for url in urls]}
+    if previous != catalog or not catalog["updated"]:
+        catalog["updated"] = datetime.now(timezone.utc).date().isoformat()
+    update(index, json.dumps(catalog, indent=2, ensure_ascii=False) + "\n")
+    print(f"{len(rows)} preferred pages, {len(canonical) - len(rows)} alternate URLs, "
+          f"{sum('recording' in row for row in rows.values())} recording references.")
+    return changes
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--check", action="store_true", help="Fail if generated metadata is stale")
+    options = parser.parse_args()
+    pending = build()
+    if options.check and pending:
+        raise SystemExit(f"{len(pending)} files need an update, including {next(iter(pending)).name}")
+    for file, content in pending.items():
+        file.write_text(content, encoding="utf-8")
+    print(f"Updated {len(pending)} files.")
